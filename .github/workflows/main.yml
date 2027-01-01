@@ -6,7 +6,7 @@ on:
     branches: ["main"]
     paths:
       - "frostpaw_horizon_pwa/**"
-      - ".github/workflows/deploy-pages.yml"
+      - ".github/workflows/main.yml"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,8 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload PWA folder
         uses: actions/upload-pages-artifact@v3
@@ -39,3 +41,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        
